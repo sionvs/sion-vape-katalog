@@ -123,6 +123,11 @@
 
   /* ---------- Footer ---------- */
   footer{max-width:1080px; margin:0 auto; padding:18px 16px 30px;}
+  .alamat-toko{
+    background:var(--hatch-widget-surface, #f4f6f8); border:1px solid #dde3e8; border-radius:12px;
+    padding:12px 14px; margin-bottom:12px; font-size:14px; line-height:1.55; color:#33424f;
+  }
+  .alamat-toko a{color:#0b6bcb; font-weight:600; text-decoration:none;}
   .peringatan-21{
     border:1.5px solid var(--bahaya); color:var(--bahaya); border-radius:10px;
     padding:10px 12px; font-size:12.5px; font-weight:600; text-align:center;
@@ -163,6 +168,11 @@
 </main>
 
 <footer>
+  <div class="alamat-toko" id="alamatToko" style="display:none;">
+    <strong id="namaTokoKaki">Sion Vape Squad</strong><br>
+    <span id="teksAlamat"></span><br>
+    <a id="tautanPeta" href="#" target="_blank" rel="noopener">Lihat di Google Maps</a>
+  </div>
   <div class="peringatan-21">
     <span class="lencana-21">21+</span>
     <span>Produk vape &amp; nikotin hanya untuk usia 21 tahun ke atas. Gunakan dengan bijak.</span>
@@ -235,7 +245,7 @@ async function ambilDariSupabase(){
   };
   // 1) Cari toko berdasarkan slug
   const urlToko = CFG.SUPABASE_URL + "/rest/v1/shops?slug=eq." +
-    encodeURIComponent(CFG.SHOP_SLUG) + "&select=id,nama,wa_number";
+    encodeURIComponent(CFG.SHOP_SLUG) + "&select=id,nama,wa_number,alamat,maps_url";
   const resToko = await fetch(urlToko, { headers });
   if (!resToko.ok) throw new Error("Gagal membaca toko: HTTP " + resToko.status);
   const daftarToko = await resToko.json();
@@ -281,6 +291,14 @@ function gambarHeader(){
   if (!elLogo.querySelector("img")) elLogo.textContent = (toko.nama || "T").trim().charAt(0).toUpperCase();
   document.title = "Katalog — " + (toko.nama || "Toko");
   el("btnWaHeader").href = tautanWa("Halo " + (toko.nama || "kak") + ", saya mau tanya stok produk.");
+  if (toko.alamat) {
+    el("namaTokoKaki").textContent = toko.nama || "Toko";
+    el("teksAlamat").textContent = toko.alamat;
+    el("tautanPeta").href = toko.maps_url ||
+      ("https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent((toko.nama || "") + " " + toko.alamat));
+    el("alamatToko").style.display = "block";
+  }
 }
 
 /* ---------------- Filter kategori ---------------- */
