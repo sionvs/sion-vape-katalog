@@ -17,7 +17,7 @@ window.KATALOG_CONFIG = {
   SUPABASE_URL: "https://jfqdmdppcboejutrxrah.supabase.co",
 
   // Anon public key. Diambil dari tempat yang sama (Project API keys > anon public)
-  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpmcWRtZHBwY2JvZWp1dHJ4cmFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDI0NDksImV4cCI6MjExMjM3ODQ0OX0.WpCAscaMSrZX24e-7tZh6QPtBxNelSmzYSwmkFpfDd0",
+  SUPABASE_ANON_KEY: "sb_publishable_27Mb_QEI35eitgX9Jbj2dA_6QaOkM_S",
 
   // Slug toko persis seperti kolom slug di tabel shops. Contoh: "sionvape"
   SHOP_SLUG: "sionvape",

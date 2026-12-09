@@ -31,7 +31,9 @@
     width:44px; height:44px; border-radius:12px; flex:0 0 auto;
     background:var(--aksen); color:#fff; font-weight:800; font-size:20px;
     display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
   }
+  .logo img{width:100%; height:100%; object-fit:cover; display:block;}
   .judul-toko{flex:1 1 auto; min-width:0;}
   .judul-toko h1{font-size:19px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .judul-toko p{font-size:12px; color:#b9c4cf; margin-top:2px;}
@@ -137,7 +139,7 @@
 
 <header>
   <div class="header-dalam">
-    <div class="logo" id="logoToko">S</div>
+    <div class="logo" id="logoToko"><img src="logo.jpg" alt="Logo Sion Vape Squad"></div>
     <div class="judul-toko">
       <h1 id="namaToko">Sion Vape Squad</h1>
       <p>Cek stok &amp; pesan lewat WhatsApp</p>
@@ -275,7 +277,8 @@ async function muat(){
 
 function gambarHeader(){
   el("namaToko").textContent = toko.nama || "Katalog Toko";
-  el("logoToko").textContent = (toko.nama || "T").trim().charAt(0).toUpperCase();
+  const elLogo = el("logoToko");
+  if (!elLogo.querySelector("img")) elLogo.textContent = (toko.nama || "T").trim().charAt(0).toUpperCase();
   document.title = "Katalog — " + (toko.nama || "Toko");
   el("btnWaHeader").href = tautanWa("Halo " + (toko.nama || "kak") + ", saya mau tanya stok produk.");
 }
