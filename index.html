@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog — Sion Vape Squad</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --teks:#17202b; --teks-redup:#66707d;
+    --garis:#e4e7ec; --aksen:#0e7a4f; --aksen-gelap:#0a5c3c;
+    --bahaya:#c62f3b; --kuning:#b97d0a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--teks);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:#101c26; color:#fff;
+    padding:14px 16px;
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  .header-dalam{max-width:1080px; margin:0 auto; display:flex; align-items:center; gap:12px;}
+  .logo{
+    width:44px; height:44px; border-radius:12px; flex:0 0 auto;
+    background:var(--aksen); color:#fff; font-weight:800; font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .judul-toko{flex:1 1 auto; min-width:0;}
+  .judul-toko h1{font-size:19px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .judul-toko p{font-size:12px; color:#b9c4cf; margin-top:2px;}
+  .btn-wa{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+    background:#25d366; color:#07351c; font-weight:700; font-size:14px;
+    border:none; border-radius:999px; padding:10px 16px; cursor:pointer;
+    text-decoration:none;
+  }
+  .btn-wa:active{background:#1eb856;}
+
+  main{max-width:1080px; margin:0 auto; padding:14px 14px 8px;}
+
+  /* ---------- Banner demo ---------- */
+  .banner-demo{
+    display:none; background:#fff4d6; border:1px solid #ecd28a; color:#6d5200;
+    border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:12px;
+  }
+  .banner-demo.tampil{display:block;}
+
+  /* ---------- Cari + filter ---------- */
+  .cari{
+    width:100%; padding:12px 14px; font-size:15px;
+    border:1px solid var(--garis); border-radius:999px; background:#fff;
+    outline:none; margin-bottom:10px;
+  }
+  .cari:focus{border-color:var(--aksen);}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto; padding:8px 14px; border-radius:999px; font-size:13.5px;
+    border:1px solid var(--garis); background:#fff; color:var(--teks); cursor:pointer;
+  }
+  .chip.aktif{background:var(--aksen); border-color:var(--aksen); color:#fff; font-weight:700;}
+
+  /* ---------- Grid produk ---------- */
+  .grid{
+    display:grid; gap:12px;
+    grid-template-columns:repeat(2,1fr);
+  }
+  @media (min-width:640px){ .grid{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:960px){ .grid{grid-template-columns:repeat(4,1fr);} }
+
+  .kartu{
+    background:var(--card); border:1px solid var(--garis); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .foto-bungkus{position:relative; aspect-ratio:1/1; background:#e9edf1;}
+  .foto-bungkus img{width:100%; height:100%; object-fit:cover; display:block;}
+  .foto-placeholder{
+    width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    font-size:44px; font-weight:800; color:#9fb0bf;
+    background:linear-gradient(135deg,#e9edf1,#d8e0e7);
+  }
+  .lencana-habis{
+    position:absolute; top:8px; left:8px;
+    background:var(--bahaya); color:#fff; font-size:11.5px; font-weight:800;
+    padding:4px 9px; border-radius:999px; letter-spacing:.4px;
+  }
+  .lencana-varian{
+    position:absolute; bottom:8px; left:8px;
+    background:rgba(16,28,38,.85); color:#fff; font-size:11px; font-weight:600;
+    padding:4px 9px; border-radius:999px;
+  }
+  .kartu-isi{padding:10px 12px 12px; display:flex; flex-direction:column; gap:5px; flex:1;}
+  .kategori{font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--aksen);}
+  .nama{font-size:14.5px; font-weight:600; line-height:1.35; flex:0 0 auto;}
+  .harga{font-size:16px; font-weight:800; color:var(--aksen-gelap); margin-top:auto;}
+  .stok{font-size:12px; color:var(--teks-redup);}
+  select.varian{
+    width:100%; padding:8px; font-size:13.5px; margin-top:4px;
+    border:1px solid var(--garis); border-radius:8px; background:#fff;
+  }
+  .btn-pesan{
+    margin-top:8px; width:100%; padding:11px; border:none; border-radius:10px;
+    background:#25d366; color:#07351c; font-size:14px; font-weight:700; cursor:pointer;
+  }
+  .btn-pesan:active{background:#1eb856;}
+  .btn-pesan:disabled{background:#cfd6dd; color:#7a8592; cursor:not-allowed;}
+
+  .kosong{
+    display:none; text-align:center; color:var(--teks-redup);
+    padding:42px 16px; font-size:15px;
+  }
+  .kosong.tampil{display:block;}
+  .memuat{text-align:center; color:var(--teks-redup); padding:34px 0; font-size:14.5px;}
+
+  /* ---------- Footer ---------- */
+  footer{max-width:1080px; margin:0 auto; padding:18px 16px 30px;}
+  .peringatan-21{
+    border:1.5px solid var(--bahaya); color:var(--bahaya); border-radius:10px;
+    padding:10px 12px; font-size:12.5px; font-weight:600; text-align:center;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .lencana-21{
+    flex:0 0 auto; width:36px; height:36px; border:2px solid var(--bahaya); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px;
+  }
+  .kaki{margin-top:12px; text-align:center; font-size:12px; color:var(--teks-redup); line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-dalam">
+    <div class="logo" id="logoToko">S</div>
+    <div class="judul-toko">
+      <h1 id="namaToko">Sion Vape Squad</h1>
+      <p>Cek stok &amp; pesan lewat WhatsApp</p>
+    </div>
+    <a class="btn-wa" id="btnWaHeader" href="#" target="_blank" rel="noopener">Chat WA</a>
+  </div>
+</header>
+
+<main>
+  <div class="banner-demo" id="bannerDemo">
+    Mode demo: menampilkan data contoh. Isi <b>config.js</b> dengan kunci Supabase
+    untuk menampilkan data toko asli.
+  </div>
+
+  <input class="cari" id="inputCari" type="search" placeholder="Cari produk…" autocomplete="off">
+  <div class="chips" id="wadahChip"></div>
+
+  <div class="memuat" id="indikatorMuat">Memuat produk…</div>
+  <div class="grid" id="gridProduk"></div>
+  <div class="kosong" id="pesanKosong">Tidak ada produk yang cocok dengan pencarian.</div>
+</main>
+
+<footer>
+  <div class="peringatan-21">
+    <span class="lencana-21">21+</span>
+    <span>Produk vape &amp; nikotin hanya untuk usia 21 tahun ke atas. Gunakan dengan bijak.</span>
+  </div>
+  <p class="kaki">
+    Harga dan stok mengikuti data toko; mohon konfirmasi ketersediaan saat memesan via WhatsApp.<br>
+    Katalog Web SION POS — Tingkat 2
+  </p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+
+/* ================================================================
+   DATA DEMO — dipakai hanya bila config.js belum terisi.
+   Format setiap produk SAMA PERSIS dengan skema tabel products
+   di schema.sql (nama, kategori, harga, stok, varian, foto_url,
+   aktif, updated_at). Data ini CONTOH dari halaman tokoa.id toko
+   dan BUKAN data stok asli — ganti lewat Supabase/aplikasi nanti.
+   ================================================================ */
+const DATA_DEMO = {
+  shop: { slug: "sionvape", nama: "Sion Vape Squad", wa_number: "6281234567890" },
+  products: [
+    { id:"demo-01", shop_id:"demo", nama:"Siger", kategori:"Device", harga:155000, stok:5,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-02", shop_id:"demo", nama:"Oxva Vprime", kategori:"Device", harga:400000, stok:3,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-03", shop_id:"demo", nama:"Ct Bray", kategori:"Coil", harga:35000, stok:20, varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-04", shop_id:"demo", nama:"Liquid Paradewa Salt (Apple)", kategori:"Liquid", harga:125000, stok:8,  varian:["Apple","Grape","Melon"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-05", shop_id:"demo", nama:"Creaminal (Ice Cream Strawberry 3mg)", kategori:"Liquid", harga:160000, stok:6,  varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-06", shop_id:"demo", nama:"Lunar Saltnic (Hex Strawberry Cheesecake)", kategori:"Liquid", harga:125000, stok:7,  varian:["25mg","35mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-07", shop_id:"demo", nama:"Morning Plex (3mg)", kategori:"Liquid", harga:145000, stok:9,  varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-08", shop_id:"demo", nama:"Wasp Nano X", kategori:"Aksesoris", harga:100000, stok:4,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-09", shop_id:"demo", nama:"Makna (Berry Dough 6mg)", kategori:"Liquid", harga:140000, stok:6,  varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-10", shop_id:"demo", nama:"R150s Limited Edition", kategori:"Device", harga:590000, stok:1,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-11", shop_id:"demo", nama:"LCV Creamy FB (Cake Lady Strawberry 3mg)", kategori:"Liquid", harga:100000, stok:10, varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-12", shop_id:"demo", nama:"Miru 6ml (Strawberry Cream 3mg)", kategori:"Liquid", harga:95000, stok:12, varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-13", shop_id:"demo", nama:"Creamsie Whimsie (Banana 6mg)", kategori:"Liquid", harga:155000, stok:5,  varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-14", shop_id:"demo", nama:"Rover", kategori:"Device", harga:250000, stok:0,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-15", shop_id:"demo", nama:"Smok Solus G-Box", kategori:"Device", harga:180000, stok:4,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-16", shop_id:"demo", nama:"Cartridge Oneo (0.4)", kategori:"Coil", harga:45000, stok:15, varian:["0.4 ohm","0.6 ohm","0.8 ohm"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-17", shop_id:"demo", nama:"Oxva xlim SE 2", kategori:"Device", harga:240000, stok:3,  varian:[], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-18", shop_id:"demo", nama:"Baterai Blackcell (2000mAh)", kategori:"Aksesoris", harga:55000, stok:18, varian:["2000mAh","3000mAh"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-19", shop_id:"demo", nama:"Driptip 810 (Akrilik)", kategori:"Aksesoris", harga:50000, stok:11, varian:["Hitam","Bening","Warna"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-20", shop_id:"demo", nama:"Vaporesso Xros 5 Mini Bundling (Muklay)", kategori:"Device", harga:220000, stok:2,  varian:["Bundling A","Bundling B"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" },
+    { id:"demo-21", shop_id:"demo", nama:"Inverse Vanillas (3mg)", kategori:"Liquid", harga:160000, stok:6,  varian:["3mg","6mg"], foto_url:null, aktif:true, updated_at:"2026-12-09T00:00:00Z" }
+  ]
+};
+
+/* ---------------- Keadaan ---------------- */
+const CFG = window.KATALOG_CONFIG || {};
+let toko = { nama: "Sion Vape Squad", wa_number: "" };
+let semuaProduk = [];
+let kategoriAktif = "Semua";
+let kataCari = "";
+
+const el = id => document.getElementById(id);
+const formatRp = n => "Rp " + Number(n || 0).toLocaleString("id-ID");
+const nomorWa = () => (CFG.WA_NUMBER || toko.wa_number || "").replace(/[^0-9]/g, "");
+
+function tautanWa(teks){
+  const no = nomorWa();
+  return "https://wa.me/" + no + (teks ? "?text=" + encodeURIComponent(teks) : "");
+}
+
+/* ---------------- Ambil data ---------------- */
+async function ambilDariSupabase(){
+  const headers = {
+    "apikey": CFG.SUPABASE_ANON_KEY,
+    "Authorization": "Bearer " + CFG.SUPABASE_ANON_KEY
+  };
+  // 1) Cari toko berdasarkan slug
+  const urlToko = CFG.SUPABASE_URL + "/rest/v1/shops?slug=eq." +
+    encodeURIComponent(CFG.SHOP_SLUG) + "&select=id,nama,wa_number";
+  const resToko = await fetch(urlToko, { headers });
+  if (!resToko.ok) throw new Error("Gagal membaca toko: HTTP " + resToko.status);
+  const daftarToko = await resToko.json();
+  if (!daftarToko.length) throw new Error("Slug toko tidak ditemukan: " + CFG.SHOP_SLUG);
+  const t = daftarToko[0];
+
+  // 2) Ambil produk aktif milik toko itu (RLS juga menegakkan ini)
+  const urlProduk = CFG.SUPABASE_URL + "/rest/v1/products?shop_id=eq." + t.id +
+    "&aktif=eq.true&select=id,nama,kategori,harga,stok,varian,foto_url,updated_at&order=nama.asc";
+  const resProduk = await fetch(urlProduk, { headers });
+  if (!resProduk.ok) throw new Error("Gagal membaca produk: HTTP " + resProduk.status);
+  const produk = await resProduk.json();
+  return { shop: t, products: produk };
+}
+
+async function muat(){
+  const terisi = CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && CFG.SHOP_SLUG;
+  try {
+    if (terisi) {
+      const data = await ambilDariSupabase();
+      toko = data.shop;
+      semuaProduk = data.products;
+    } else {
+      throw new Error("config kosong");
+    }
+  } catch (e) {
+    // Config kosong ATAU gagal memuat online -> tampilkan demo agar
+    // halaman tidak pernah kosong melompong.
+    if (terisi) console.warn("Gagal memuat Supabase, memakai data demo:", e);
+    toko = DATA_DEMO.shop;
+    semuaProduk = DATA_DEMO.products;
+    el("bannerDemo").classList.add("tampil");
+  }
+  el("indikatorMuat").style.display = "none";
+  gambarHeader();
+  buatChips();
+  tampilkan();
+}
+
+function gambarHeader(){
+  el("namaToko").textContent = toko.nama || "Katalog Toko";
+  el("logoToko").textContent = (toko.nama || "T").trim().charAt(0).toUpperCase();
+  document.title = "Katalog — " + (toko.nama || "Toko");
+  el("btnWaHeader").href = tautanWa("Halo " + (toko.nama || "kak") + ", saya mau tanya stok produk.");
+}
+
+/* ---------------- Filter kategori ---------------- */
+function buatChips(){
+  const kategoriUnik = [...new Set(
+    semuaProduk.map(p => (p.kategori || "").trim()).filter(Boolean)
+  )].sort();
+  const wadah = el("wadahChip");
+  wadah.innerHTML = "";
+  ["Semua", ...kategoriUnik].forEach(kat => {
+    const b = document.createElement("button");
+    b.className = "chip" + (kat === kategoriAktif ? " aktif" : "");
+    b.textContent = kat;
+    b.addEventListener("click", () => {
+      kategoriAktif = kat;
+      wadah.querySelectorAll(".chip").forEach(c =>
+        c.classList.toggle("aktif", c.textContent === kat));
+      tampilkan();
+    });
+    wadah.appendChild(b);
+  });
+}
+
+/* ---------------- Render produk ---------------- */
+function produkTersaring(){
+  const kata = kataCari.trim().toLowerCase();
+  return semuaProduk.filter(p => {
+    const cocokKategori = kategoriAktif === "Semua" ||
+      (p.kategori || "") === kategoriAktif;
+    const cocokCari = !kata || (p.nama || "").toLowerCase().includes(kata);
+    return cocokKategori && cocokCari;
+  });
+}
+
+function tampilkan(){
+  const grid = el("gridProduk");
+  const daftar = produkTersaring();
+  grid.innerHTML = "";
+  el("pesanKosong").classList.toggle("tampil", daftar.length === 0);
+
+  daftar.forEach(p => {
+    const varian = Array.isArray(p.varian) ? p.varian : [];
+    const habis = Number(p.stok || 0) <= 0;
+
+    const kartu = document.createElement("article");
+    kartu.className = "kartu";
+
+    // Foto / placeholder inisial
+    const bungkus = document.createElement("div");
+    bungkus.className = "foto-bungkus";
+    if (p.foto_url) {
+      const img = document.createElement("img");
+      img.src = p.foto_url; img.alt = p.nama; img.loading = "lazy";
+      img.onerror = () => { img.replaceWith(placeholder(p.nama)); };
+      bungkus.appendChild(img);
+    } else {
+      bungkus.appendChild(placeholder(p.nama));
+    }
+    if (habis) {
+      const l = document.createElement("span");
+      l.className = "lencana-habis"; l.textContent = "HABIS";
+      bungkus.appendChild(l);
+    }
+    if (varian.length) {
+      const l = document.createElement("span");
+      l.className = "lencana-varian"; l.textContent = "Pilih Varian";
+      bungkus.appendChild(l);
+    }
+    kartu.appendChild(bungkus);
+
+    // Isi kartu
+    const isi = document.createElement("div");
+    isi.className = "kartu-isi";
+    if (p.kategori) {
+      const k = document.createElement("div");
+      k.className = "kategori"; k.textContent = p.kategori;
+      isi.appendChild(k);
+    }
+    const nama = document.createElement("div");
+    nama.className = "nama"; nama.textContent = p.nama;
+    isi.appendChild(nama);
+
+    let pilihanVarian = null;
+    if (varian.length) {
+      pilihanVarian = document.createElement("select");
+      pilihanVarian.className = "varian";
+      pilihanVarian.setAttribute("aria-label", "Pilih varian " + p.nama);
+      varian.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v;
+        pilihanVarian.appendChild(o);
+      });
+      isi.appendChild(pilihanVarian);
+    }
+
+    const stok = document.createElement("div");
+    stok.className = "stok";
+    stok.textContent = habis ? "Stok habis" : "Stok: " + p.stok;
+    isi.appendChild(stok);
+
+    const harga = document.createElement("div");
+    harga.className = "harga"; harga.textContent = formatRp(p.harga);
+    isi.appendChild(harga);
+
+    const tombol = document.createElement("button");
+    tombol.className = "btn-pesan";
+    tombol.textContent = habis ? "Stok Habis" : "Pesan via WA";
+    tombol.disabled = habis;
+    tombol.addEventListener("click", () => {
+      let pesan = "Halo " + (toko.nama || "kak") + ", saya mau pesan:\n" +
+        "• " + p.nama + " — " + formatRp(p.harga);
+      if (pilihanVarian) pesan += "\nVarian: " + pilihanVarian.value;
+      pesan += "\nMasih ada stoknya? Terima kasih.";
+      window.open(tautanWa(pesan), "_blank");
+    });
+    isi.appendChild(tombol);
+
+    kartu.appendChild(isi);
+    grid.appendChild(kartu);
+  });
+}
+
+function placeholder(nama){
+  const d = document.createElement("div");
+  d.className = "foto-placeholder";
+  d.textContent = (nama || "?").trim().charAt(0).toUpperCase();
+  return d;
+}
+
+/* ---------------- Peristiwa ---------------- */
+el("inputCari").addEventListener("input", e => {
+  kataCari = e.target.value;
+  tampilkan();
+});
+
+muat();
+</script>
+</body>
+</html>
